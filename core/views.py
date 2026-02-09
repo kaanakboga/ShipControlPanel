@@ -1,6 +1,7 @@
 from urllib import request
 from django.shortcuts import render, redirect
 from .models import Ship
+from .models import VoyageLeg
 
 # Create your core here.
 def index(request):
@@ -63,3 +64,7 @@ def add_ship(request):
             compliance_strategy=request.POST.get('compliance_strategy')
         )
         return redirect('fleet_list')
+
+def voyage_legs_table(request):
+    legs = VoyageLeg.objects.select_related("departure_port", "arrival_port").order_by("-departure_dt")
+    return render(request, "voyage_legs.html", {"legs": legs})

@@ -1,6 +1,20 @@
-.venv/
+cat > .gitignore <<'EOF'
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+
+# Django
 db.sqlite3
-.env
+*.log
+media/
+
+# Virtual env
+.venv/
+venv/
+ENV/
+env/
+
+# OS
 .DS_Store
+EOF

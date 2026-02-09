@@ -114,12 +114,22 @@
             </li>
 
             <!-- Nav Item - Tables -->
-            <li class="nav-item">
-               <a class="nav-link" href="{% url 'tables' %}">
-                   <i class="fas fa-fw fa-table"></i>
-                   <span>Tables</span>
-               </a>
-            </li>
+<!-- Nav Item - Tables (Collapse Menu) -->
+<li class="nav-item">
+    <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTables"
+       aria-expanded="true" aria-controls="collapseTables">
+        <i class="fas fa-fw fa-table"></i>
+        <span>Tables</span>
+    </a>
+    <div id="collapseTables" class="collapse" aria-labelledby="headingTables" data-parent="#accordionSidebar">
+        <div class="bg-white py-2 collapse-inner rounded">
+            <h6 class="collapse-header">Data Tables:</h6>
+            <a class="collapse-item" href="{% url 'tables' %}">Ships</a>
+            <a class="collapse-item" href="{% url 'voyage_legs' %}">Route Legs</a>
+        </div>
+    </div>
+</li>
+
 
 
             <!-- Divider -->
