@@ -70,6 +70,13 @@ class VoyageLegFuelAdmin(admin.ModelAdmin):
     search_fields = ("voyage_leg__vrn", "fuel__fuel_type")
     list_filter = ("fuel__fuel_type",)
     autocomplete_fields = ("voyage_leg", "fuel")
+    fields = (
+        "vrn",
+        "departure_port", "arrival_port",
+        "departure_dt", "arrival_dt",
+        "voyage_report_type_name",
+        "distance",
+    )
 
     # Eğer modelde amount_kg değil fuel_amount_kg ise:
     # list_display = ("voyage_leg", "fuel", "fuel_amount_kg")

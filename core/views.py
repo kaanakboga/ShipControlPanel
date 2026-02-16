@@ -68,3 +68,7 @@ def add_ship(request):
 def voyage_legs_table(request):
     legs = VoyageLeg.objects.select_related("departure_port", "arrival_port").order_by("-departure_dt")
     return render(request, "voyage_legs.html", {"legs": legs})
+
+def voyage_legs_report_table(request):
+    legs = VoyageLeg.objects.select_related("departure_port", "arrival_port").order_by("-departure_dt")
+    return render(request, "voyage_legs_report.html", {"legs": legs})

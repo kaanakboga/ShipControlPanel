@@ -7,6 +7,7 @@ from core.views import (
     fleet_list, add_ship
 )
 from core.views import voyage_legs_table
+from core import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -31,6 +32,9 @@ urlpatterns = [
     path('fleet/', fleet_list, name='fleet_list'),
     path('add-ship/', add_ship, name='add_ship'),
 
-    path("voyage-legs/", voyage_legs_table, name="voyage_legs")
+    path("voyage-legs/", voyage_legs_table, name="voyage_legs"),
+
+path("voyage-legs-report/", views.voyage_legs_report_table, name="voyage_legs_report"),
+
 
 ]
